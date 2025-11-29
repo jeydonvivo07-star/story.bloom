@@ -1,0 +1,334 @@
+<!doctype html>
+<html lang="tl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Story Bloom — Selling Book</title>
+  <style>
+    :root{
+      --bg:#fffaf3;
+      --card:#ffffff;
+      --accent:#d94f4f;
+      --accent-2:#f6b042;
+      --muted:#6b6b6b;
+      --glass: rgba(255,255,255,0.6);
+      --radius:14px;
+      font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+    }
+    *{box-sizing:border-box}
+    body{margin:0;background:linear-gradient(180deg, #e6b879 0%, #a4896d 100%);color:#531616}
+    header{display:flex;align-items:center;justify-content:space-between;padding:18px 28px;background:transparent}
+    .brand{display:flex;gap:12px;align-items:center}
+    .logo{width:56px;height:56px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,var(--accent),var(--accent-2));color:white;font-weight:700;font-size:18px}
+    nav a{margin:0 8px;text-decoration:none;color:#120d0d;font-weight:600}
+    .hero{padding:34px 28px;display:flex;gap:28px;align-items:center;flex-wrap:wrap}
+    .hero-left{flex:1;min-width:260px}
+    .hero h1{font-size:32px;margin:0 0 8px}
+    .hero p{margin:0 0 14px;color:var(--muted)}
+    .cta{display:inline-block;padding:10px 18px;border-radius:12px;background:var(--accent);color:white;text-decoration:none;font-weight:700}
+    .search-bar{display:flex;gap:8px;align-items:center;background:var(--card);padding:10px;border-radius:12px;box-shadow:0 6px 18px rgba(0,0,0,0.06)}
+    .search-bar input, .search-bar select{border:0;padding:8px 10px;font-size:14px;border-radius:10px;outline:none}
+    .container{padding:18px 28px}
+    .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:18px}
+
+    .card{background:var(--card);border-radius:12px;padding:12px;box-shadow:0 6px 18px rgba(0,0,0,0.06);display:flex;flex-direction:column;gap:8px}
+    .cover{height:220px;border-radius:10px;display:grid;place-items:center;background:linear-gradient(180deg,#fff,#f7f3f0);font-weight:700}
+    .title{font-size:15px;font-weight:700}
+    .author{font-size:13px;color:var(--muted)}
+    .price{font-weight:800}
+    .actions{display:flex;gap:8px;margin-top:auto}
+    button{border:0;padding:8px 10px;border-radius:10px;font-weight:700;cursor:pointer}
+    .btn-buy{background:var(--accent);color:white}
+    .btn-view{background:transparent;border:1px solid rgba(0,0,0,0.06)}
+    footer{padding:24px 28px;background:transparent;color:var(--muted);margin-top:28px;border-top:1px dashed rgba(0,0,0,0.04)}
+
+    /* responsive */
+    @media (max-width:720px){
+      .hero{padding:20px}
+      .hero h1{font-size:22px}
+      .cover{height:160px}
+    }
+
+    /* cart */
+    .cart-btn{position:fixed;right:18px;bottom:18px;background:var(--accent);color:white;padding:12px 14px;border-radius:14px;box-shadow:0 8px 24px rgba(0,0,0,0.15);border:0}
+    .cart-panel{position:fixed;right:18px;bottom:72px;width:320px;max-height:70vh;background:var(--card);border-radius:12px;padding:14px;box-shadow:0 12px 36px rgba(0,0,0,0.12);overflow:auto;display:none}
+    .cart-item{display:flex;gap:10px;align-items:center;padding:8px 0;border-bottom:1px dashed rgba(0,0,0,0.05)}
+    .cart-empty{color:var(--muted);padding:18px;text-align:center}
+
+    /* sections */
+    section{padding:10px 0}
+    .section-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
+    .tags{display:flex;gap:8px}
+    .tag{padding:6px 10px;border-radius:999px;background:var(--glass);border:1px solid rgba(0,0,0,0.03);cursor:pointer}
+
+    /* modal view */
+    .modal{position:fixed;inset:0;background:rgba(0,0,0,0.45);display:none;align-items:center;justify-content:center}
+    .modal .box{background:white;border-radius:12px;padding:16px;max-width:720px;width:92%;}
+
+    /* small utilities */
+    .muted{color:var(--muted)}
+    .price-small{font-weight:800;color:#0c0c0c}
+
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <div class="logo">SB</div>
+      <div>
+        <div style="font-weight:800">Story Bloom</div>
+        <div class="muted" style="font-size:12px">Book Selling</div>
+      </div>
+    </div>
+    <nav>
+      <a href="#home">Home</a>
+      <a href="#books">Books</a>
+      <a href="#about">About</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <main>
+    <section id="home" class="hero">
+      <div class="hero-left">
+        <h1>Explore the beauty of Story Bloom</h1>
+        <p>Where stories grow and readers blossom.</p>
+        <a class="cta" href="#books">Explore</a>
+      </div>
+      <div style="flex:1;min-width:260px">
+        <div class="search-bar">
+          <input id="searchInput" placeholder="Search (ex. Novel, fiction, romance)">
+          <select id="genreFilter">
+            <option value="all">Genre</option>
+            <option value="Fiction">Fiction</option>
+            <option value="Non-Fiction">Non-Fiction</option>
+            <option value="Novel">Novel</option>
+          </select>
+          <select id="sortBy">
+            <option value="popular">Most Popular</option>
+            <option value="price-asc">Price: Decrease → Increase</option>
+            <option value="price-desc">Price: Increase → Decrease</option>
+          </select>
+        </div>
+        <div style="margin-top:12px;display:flex;gap:8px;align-items:center">
+          <div class="muted">Popular:</div>
+          <div class="tags">
+            <div class="tag" onclick="quickFilter('Novel')">Novel</div>
+            <div class="tag" onclick="quickFilter('Fiction')">Fiction</div>
+            <div class="tag" onclick="quickFilter('Non-Fiction')">Non-Fiction</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="books" class="container">
+      <div class="section-head">
+        <h2>Books</h2>
+        <div class="muted">Explore available books and their prices (PHP).</div>
+      </div>
+
+      <div id="booksGrid" class="grid">
+        <!-- Cards will be injected here -->
+      </div>
+    </section>
+
+    <section id="about" class="container">
+      <h2>All About Story Bloom</h2>
+      <p>Story Bloom is a haven for book lovers where every story blossoms with meaning. We believe that books have the power to inspire, connect, and transform lives — and that every reader deserves a story that speaks to their heart.
+
+At Story Bloom, we offer a curated collection of books across different genres, from timeless classics to modern bestsellers, all at affordable prices. Whether you’re searching for your next great read or a meaningful gift, we make book discovery simple and enjoyable.
+
+Our mission is to bring stories closer to people, one book at a time — because every story deserves to bloom. 🌸</p>
+    </section>
+
+    <section id="contact" class="container">
+      <h2>Contact</h2>
+      <p>Have a question? Send us a message..</p>
+      <form onsubmit="event.preventDefault(); alert('Thank you! We’ll receive your message. (demo).')">
+        <div style="display:flex;gap:8px;flex-wrap:wrap">
+          <input placeholder="Name" required style="flex:1;padding:10px;border-radius:8px;border:1px solid #eee">
+          <input placeholder="Email" type="email" required style="flex:1;padding:10px;border-radius:8px;border:1px solid #eee">
+        </div>
+        <textarea placeholder="Message to be sent" required style="width:100%;min-height:100px;margin-top:8px;padding:10px;border-radius:8px;border:1px solid #eee"></textarea>
+        <div style="margin-top:8px"><button class="cta" type="submit">Send</button></div>
+      </form>
+      <div style="margin-top:12px">
+        <div class="muted">Follow Us:</div>
+        <div style="display:flex;gap:8px;margin-top:6px">
+          <a href="#">Facebook</a>
+          <a href="#">Instagram</a>
+          <a href="#">X</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <button class="cart-btn" onclick="toggleCart()">🛒 <span id="cartCount">0</span></button>
+  <div class="cart-panel" id="cartPanel">
+    <h3>Cart</h3>
+    <div id="cartItems"></div>
+    <div id="cartFooter" style="margin-top:10px;display:flex;justify-content:space-between;align-items:center">
+      <div class="muted">Total: <span id="cartTotal">₱0</span></div>
+      <button class="cta" onclick="checkout()">Checkout</button>
+    </div>
+  </div>
+
+  <div class="modal" id="modal">
+    <div class="box" id="modalBox"></div>
+  </div>
+
+  <footer>
+    © Story Bloom — All Rights Reserved • Designed with ❤️ for readers.
+  </footer>
+
+  <script>
+    const books = [
+      {id:1,title:'Dosage of Serotonin',author:'Inksteady',genre:'Fiction',price:250,coverText:'DOS', image:'images/DOS.jpg'},
+      {id:2,title:'Salamisim',author:'Binibining Mia',genre:'Non-Fiction',price:280,coverText:'Salamisim', image:'images/Salamisim.jpg'},
+      {id:3,title:'Ang Mutya ng Section E',author:'EATMORE2BEHAPPY',genre:'Novel',price:300,coverText:"amnse", image:'images/amnse.jpg'},
+      {id:4,title:'Baka Sakali',author:'Jonaxx',genre:'Non-Fiction',price:350,coverText:'Baka Sakali', image:'images/baka sakali.jpg'},
+      {id:5,title:'Mine',author:'C.C',genre:'Fiction',price:220,coverText:'Mine', image:'images/mine.jpg'},
+      {id:6,title:'Hes into her',author:'Maxinejiji',genre:'Novel',price:200,coverText:'Novel', image:'images/hesintoher.jpg'},
+      {id:7,title:'I love You, Ara',author:'Jamille Fumah',genre:'Novel',price:180,coverText:'I love You, Ara', image:'images/ara.jpg'},
+      {id:8,title:'Made in Baguio',author:'thexwhys',genre:'Novel',price:320,coverText:'Made in Baguio', image:'images/madeinbaguio.jpg'},
+      {id:9,title:'Play the Game',author:'Beeyotch',genre:'Non-Fiction',price:320,coverText:'Play the Game', image:'images/playthegame.jpg'},
+      {id:10,title:'Chained',author:'Ineryss',genre:'Fiction',price:320,coverText:'Chained', image:'images/chained.jpg'},
+      {id:11,title:'The 10 Year Gap',author:'owwssic',genre:'Non-Fiction',price:320,coverText: 'The 10 year gap', image:'images/tenyeargap.jpg'},
+      {id:12,title:'Project Loki',author:'akosiibarra',genre:'Fiction',price:320,coverText:'Project Loki', image:'images/projectloki.jpg'},
+      {id:13,title:'Hell University',author:'KnightInBlack',genre:'Non-Fiction',price:320,coverText:'Hell University', image:'images/helluniversity.jpg'},
+      {id:14,title:'Loving The Sky',author:'Inksteady',genre:'Fiction',price:320,coverText:'Loving The Sky', image:'images/lovingthesky.jpg'},
+      {id:14,title:'My Husband is a Mafia Boss',author:'Yanalovesyouu',genre:'Novel',price:320,coverText:'Loving The Sky', image:'images/lovingthesky.jpg'},
+    ];
+
+    let cart = {};
+
+    function money(n){return '₱' + Number(n).toLocaleString('en-PH')}
+
+    function renderBooks(list){
+      const grid = document.getElementById('booksGrid');
+      grid.innerHTML='';
+      list.forEach(b=>{
+        const div=document.createElement('div');div.className='card';
+        div.innerHTML = `
+          <div class="cover">
+          <img 
+  src="${b.image}" 
+  alt="${escapeHtml(b.title)}" 
+  class="${b.title === 'Dosage of Serotonin' ? 'serotonin-img' : ''}" 
+  style="width:100%;height:7 0%;object-fit:cover;border-radius:10px";.serotonin-img {
+  transform: translateY(-20%);}>
+</div>
+          <div class="title">${escapeHtml(b.title)}</div>
+          <div class="author">by ${escapeHtml(b.author)}</div>
+          <div class="price">${money(b.price)}</div>
+          <div class="actions">
+            <button class="btn-view" onclick='viewBook(${b.id})'>View</button>
+            <button class="btn-buy" onclick='addToCart(${b.id})'>Buy</button>
+          </div>
+        `;
+        grid.appendChild(div);
+      });
+    }
+
+    function escapeHtml(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')}
+
+    function viewBook(id){
+      const b = books.find(x=>x.id===id);
+      const box = document.getElementById('modalBox');
+      box.innerHTML = `
+        <div style="display:flex;gap:12px;align-items:flex-start">
+          <div style="width:140px;height:180px;border-radius:8px;overflow:hidden">
+            <img src="${b.image}" alt="${escapeHtml(b.title)}" style="width:100%;height:80%;object-fit:cover;border-radius:8px">
+        </div>
+          <div style="flex:1">
+            <h3 style="margin:0">${escapeHtml(b.title)}</h3>
+            <div class="muted">ni ${escapeHtml(b.author)}</div>
+            <p style="margin-top:10px">Genre: <strong>${escapeHtml(b.genre)}</strong></p>
+            <p style="margin-top:6px;font-weight:800">Price: ${money(b.price)}</p>
+            <div style="margin-top:12px;display:flex;gap:8px"><button class="cta" onclick='addToCart(${b.id}); closeModal();'>Buy</button><button onclick='closeModal()' style="padding:8px 10px;border-radius:8px">Close</button></div>
+          </div>
+        </div>
+      `;
+      document.getElementById('modal').style.display='flex';
+    }
+    function closeModal(){document.getElementById('modal').style.display='none'}
+    document.getElementById('modal').addEventListener('click', e=>{ if(e.target.id==='modal') closeModal(); })
+
+    function addToCart(id){
+      cart[id] = (cart[id]||0)+1; updateCartUI();
+      // small toast
+      const prev = document.querySelector('.toast'); if(prev) prev.remove();
+      const t = document.createElement('div'); t.className='toast'; t.textContent='Add to Cart';
+      Object.assign(t.style,{position:'fixed',left:'50%',top:'20px',transform:'translateX(-50%)',background:'#333',color:'#fff',padding:'8px 14px',borderRadius:'8px',zIndex:9999});
+      document.body.appendChild(t); setTimeout(()=>t.remove(),1400);
+    }
+
+    function updateCartUI(){
+      const count = Object.values(cart).reduce((a,b)=>a+b,0);
+      document.getElementById('cartCount').textContent = count;
+      const itemsContainer = document.getElementById('cartItems');
+      itemsContainer.innerHTML='';
+      if(count===0){itemsContainer.innerHTML='<div class="cart-empty">Empty cart.</div>'; document.getElementById('cartTotal').textContent = money(0); return}
+      let total=0;
+      for(const idStr of Object.keys(cart)){
+        const id = Number(idStr);
+        const qty = cart[id];
+        const b = books.find(x=>x.id===id);
+        total += b.price * qty;
+        const row = document.createElement('div'); row.className='cart-item';
+        row.innerHTML = `
+          <div style="flex:1">
+            <div style="font-weight:700">${escapeHtml(b.title)}</div>
+            <div class="muted">${money(b.price)} × ${qty}</div>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:6px;align-items:flex-end">
+            <button onclick='inc(${id})' style="padding:6px;border-radius:8px">+</button>
+            <button onclick='dec(${id})' style="padding:6px;border-radius:8px">−</button>
+          </div>
+        `;
+        itemsContainer.appendChild(row);
+      }
+      document.getElementById('cartTotal').textContent = money(total);
+    }
+    function inc(id){ cart[id]=(cart[id]||0)+1; updateCartUI(); }
+    function dec(id){ if(!cart[id]) return; cart[id]--; if(cart[id]<=0) delete cart[id]; updateCartUI(); }
+
+    function toggleCart(){
+      const panel = document.getElementById('cartPanel'); panel.style.display = panel.style.display==='block' ? 'none' : 'block';
+    }
+    function checkout(){ alert('Demo checkout — Total: ' + document.getElementById('cartTotal').textContent); }
+
+    // search + filters
+    document.getElementById('searchInput').addEventListener('input', applyFilters);
+    document.getElementById('genreFilter').addEventListener('change', applyFilters);
+    document.getElementById('sortBy').addEventListener('change', applyFilters);
+
+    function quickFilter(g){ document.getElementById('genreFilter').value = g; applyFilters(); window.location.hash='#books'; }
+
+    function applyFilters(){
+      const q = document.getElementById('searchInput').value.toLowerCase().trim();
+      const g = document.getElementById('genreFilter').value;
+      const sort = document.getElementById('sortBy').value;
+      let out = books.filter(b=>{
+        const text = (b.title+' '+b.author+' '+b.genre).toLowerCase();
+        return (g==='all' || b.genre===g) && (!q || text.includes(q));
+      });
+      if(sort==='price-asc') out.sort((a,b)=>a.price-b.price);
+      else if(sort==='price-desc') out.sort((a,b)=>b.price-a.price);
+      renderBooks(out);
+    }
+
+    // initial render
+    applyFilters();
+
+    // helper: go to sections smoothly for nav anchors
+    document.querySelectorAll('a[href^="#"]').forEach(a=>{
+      a.addEventListener('click', e=>{
+        const href=a.getAttribute('href'); if(href==='#') return;
+        const el=document.querySelector(href); if(el){ e.preventDefault(); el.scrollIntoView({behavior:'smooth',block:'start'}); }
+      });
+    });
+
+  </script>
+</body>
+</html>
